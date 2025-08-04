@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dentiștii - Forum Stomatologic</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>Dentiștii</h1>
+        <p>Recenzii reale despre cabinetele stomatologice din orașul tău</p>
+    </header>
+    <main>
+        <section class="intro">
+            <h2>Despre platformă</h2>
+            <p>Aici găsești păreri reale despre dentiștii din orașul tău. Fii informat înainte să alegi un cabinet stomatologic.</p>
+        </section>
+        <section class="forum">
+            <h2>Forum comunitar</h2>
+            <p>Scrie o părere sau pornește o discuție:</p>
+            <form id="forumForm">
+                <input type="text" id="nume" placeholder="Numele tău (opțional)"><br>
+                <textarea id="mesaj" placeholder="Scrie aici părerea ta..." required></textarea><br>
+                <button type="submit">Trimite</button>
+            </form>
+            <div id="mesaje">
+                <h3>Postări recente:</h3>
+                <ul id="listaMesaje"></ul>
+            </div>
+        </section>
+    </main>
+    <footer>
+        <p>&copy; 2025 Dentiștii</p>
+    </footer>
+    <script>
+        const form = document.getElementById('forumForm');
+        const lista = document.getElementById('listaMesaje');
+
+        // încărcare mesaje din localStorage
+        const mesajeSalvate = JSON.parse(localStorage.getItem('postari')) || [];
+        mesajeSalvate.forEach(({ nume, mesaj }) => adaugaPostare(nume, mesaj));
+
+        form.addEventListener('submit', e => {
+            e.preventDefault();
+            const nume = document.getElementById('nume').value || 'Anonim';
+            const mesaj = document.getElementById('mesaj').value.trim();
+            if (!mesaj) return;
+            adaugaPostare(nume, mesaj);
+            mesajeSalvate.push({ nume, mesaj });
+            localStorage.setItem('postari', JSON.stringify(mesajeSalvate));
+            form.reset();
+        });
+
+        function adaugaPostare(nume, mesaj) {
+            const li = document.createElement('li');
+            li.innerHTML = `<strong>${nume}</strong>: ${mesaj}`;
+            lista.prepend(li);
+        }
+    </script>
+</body>
+</html>
